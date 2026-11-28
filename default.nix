@@ -6,12 +6,11 @@ with (import <nixpkgs> {}); let
     lockfile = ./Gemfile.lock;
     gemset = ./gemset.nix;
   };
-  in
-    stdenv.mkDerivation {
+  in stdenv.mkDerivation {
 	name = "Icey's Site";
-	buildInputs = [env ruby];
-	
+	buildInputs = [env bundler ruby];
+
 	shellHook = ''
 	  exec ${env}/bin/jekyll serve --watch --livereload
 	'';
-    }
+  }

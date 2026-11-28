@@ -34,12 +34,12 @@ function updateNowPlayingText(data) {
     if (activities && activities.length > 0) {
         const musicPlayer = activities.find(a => a.type === 2);
         if (musicPlayer) {
-            nowPlaying.innerHTML = `<p>I'm currently listening to <a href="${musicPlayer.details_url}">${musicPlayer.details}</a> by <a href="${musicPlayer.state_url}">${musicPlayer.state}</a> on ${musicPlayer.name}</p>`;
+            nowPlaying.innerHTML = `<p>I'm listening to <u>${musicPlayer.details}</u> by <u>${musicPlayer.state}</u> on <u>${musicPlayer.name}</u></p>`;
             return;
         }
         const game = activities.find(a => a.type === 0);
         if (game) {
-            nowPlaying.innerHTML = `<p>I'm playing ${game.name}</p>`;
+            nowPlaying.innerHTML = `<p>I'm ice in ${game.name}</p>`;
             return;
         }
     }
